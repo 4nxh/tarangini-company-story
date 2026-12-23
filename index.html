@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarangini Packaging, a company's story</title>
+<meta name="description" content="How a small packaging company grew from Rs 18 lakh to Rs 11 crore, told only from its filings, with every number traced to its source.">
+<style>
+  :root{
+    --ink:#1a1a18; --paper:#faf7f1; --muted:#6b675f; --line:#e3ddd2;
+    --green:#1d6b4f; --green-soft:#e4efe8; --amber:#9a6206; --amber-soft:#fbf0d9;
+    --red:#a33b2e; --red-soft:#f9e8e4; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  .kicker{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--green);font-weight:700}
+  h1{font-size:clamp(34px,7vw,54px);line-height:1.05;margin:10px 0 14px;font-weight:600}
+  h2{font-size:26px;margin:44px 0 10px;font-weight:600}
+  p{font-size:18px;margin:10px 0}
+  .lede{font-size:21px;color:#33302a}
+  .small{font-size:15px;color:var(--muted)}
+  .src{font-family:system-ui,sans-serif;font-size:11px;font-weight:700;
+    color:var(--green);background:var(--green-soft);border:1px solid #c9ddd2;
+    border-radius:999px;padding:1px 7px;white-space:nowrap;cursor:pointer;vertical-align:2px}
+  .src:hover{background:#d3e6da}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat b{display:block;font-size:26px;line-height:1.1}
+  .stat span{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px 8px;margin:18px 0}
+  .chart h3{font-family:system-ui,sans-serif;font-size:14px;margin:0 4px 4px}
+  .chart p{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin:0 4px 10px}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:190px;padding:0 4px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar i{display:block;width:100%;max-width:52px;background:var(--green);border-radius:6px 6px 0 0}
+  .bar.loss i{background:var(--red)}
+  .bar.gap i{background:repeating-linear-gradient(45deg,#ddd6c8,#ddd6c8 5px,#f1ece1 5px,#f1ece1 10px);height:34px!important}
+  .bar em{font-family:system-ui,sans-serif;font-style:normal;font-size:10px;color:var(--muted);
+    margin-top:6px;text-align:center;line-height:1.25}
+  .bar strong{font-family:system-ui,sans-serif;font-size:11px;margin-bottom:4px;text-align:center}
+  .timeline{border-left:2px solid var(--line);margin:18px 0 0 6px;padding-left:22px}
+  .event{position:relative;padding:0 0 22px}
+  .event::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;
+    border-radius:50%;background:var(--paper);border:3px solid var(--green)}
+  .event.warn::before{border-color:var(--amber)}
+  .event .when{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .event p{margin:4px 0;font-size:17px}
+  .flag{border-radius:16px;padding:16px 18px;margin:14px 0;border:1px solid}
+  .flag.amber{background:var(--amber-soft);border-color:#ecd9ac}
+  .flag.red{background:var(--red-soft);border-color:#efc9c1}
+  .flag h3{margin:0 0 6px;font-size:19px}
+  .flag p{font-size:16px;margin:4px 0}
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    font-family:system-ui,sans-serif;font-size:14px;margin:16px 0}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#f3efe6;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  tr:last-child td{border-bottom:none}
+  .neg{color:var(--red);font-weight:700}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;margin:12px 0}
+  summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:700;font-size:15px}
+  details p,details li{font-size:15px}
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line)}
+  #tip{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;font-family:system-ui,sans-serif;font-size:14px;
+    padding:12px 16px;border-radius:12px;max-width:min(92vw,520px);opacity:0;
+    pointer-events:none;transition:.25s;z-index:9}
+  #tip.show{opacity:1;transform:translateX(-50%)}
+  .drop{border:2px dashed #b9ac93;border-radius:18px;background:#fffdf8;
+    padding:26px 20px;text-align:center;margin:24px 0;transition:.2s}
+  .drop.over{border-color:var(--green);background:var(--green-soft)}
+  .drop h3{margin:0 0 6px;font-size:21px}
+  .drop p{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted);margin:4px 0 14px}
+  .btn{font-family:system-ui,sans-serif;font-weight:700;font-size:15px;border:none;
+    background:var(--green);color:#fff;border-radius:999px;padding:11px 20px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green);margin-left:8px}
+  #result{display:none}
+  .finding{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amber);
+    border-radius:12px;padding:13px 16px;margin:10px 0;font-size:16px}
+  .finding b{font-family:system-ui,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  @media(max-width:560px){.bar strong{font-size:9px}.bar em{font-size:9px}p{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">A company's story, from its filings alone</div>
+  <h1>Tarangini Packaging grew sixty times over. Its paperwork did not keep up.</h1>
+  <p class="lede">In 2016 this was a two person company with Rs 1 lakh of capital <button class="src" data-tip="Filing S1001, Incorporation, 11 July 2016. Directors Meera Joshi and Arvind Rao, capital Rs 1,00,000.">S1001</button>. Eight years later it reported Rs 11.25 crore of revenue and over Rs 1 crore of profit <button class="src" data-tip="Filing S1266, Accounts 2024-25, filed 30 Oct 2025. Revenue 1,124.6 lakh, profit 102.3 lakh.">S1266</button>. That is the headline. The interesting part is what happened in between, and what the filings fail to explain.</p>
+
+  <div class="drop" id="drop">
+    <h3>Try it yourself: drop the filings JSON here</h3>
+    <p>This page is not hard-coded. Drop filings.json, or pick the file, and the analyser below cleans it, converts the units, and finds the problems on its own. Nothing is uploaded, it all runs in your browser.</p>
+    <button class="btn" id="pick">Choose filings.json</button>
+    <button class="btn ghost" id="sample">Use the sample data</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+  <section id="result">
+    <h2 id="resultTitle">What the analyser found</h2>
+    <p id="resultSummary"></p>
+    <div id="findings"></div>
+    <div class="chart">
+      <h3>Revenue by year, generated from your file</h3>
+      <p>Crore rupees. Striped bar means no accounts that year. Tap a bar for its source.</p>
+      <div class="bars" id="resultBars"></div>
+    </div>
+    <div id="resultTable"></div>
+    <p class="small" id="resultMeta"></p>
+  </section>
+
+  <h2>The Tarangini story, written by me</h2>
+  <p class="small">The analyser above works on any filings file in this format. What follows is my own reading of the sample company, in words a non-finance reader can follow in about two minutes.</p>
+  <div class="stats">
+    <div class="stat"><b>Rs 18.4 lakh</b><span>revenue in year one, 2016-17, with a loss</span></div>
+    <div class="stat"><b>Rs 11.25 crore</b><span>revenue in 2024-25</span></div>
+    <div class="stat"><b>61x</b><span>growth across eight reported years</span></div>
+    <div class="stat"><b>5</b><span>paperwork problems flagged below</span></div>
+  </div>
+
+  <h2>The climb, and the stumble</h2>
+  <p>The first year lost money, Rs 3.1 lakh on Rs 18.4 lakh of sales <button class="src" data-tip="Filing S1014, Accounts 2016-17. Revenue Rs 18,40,000, profit minus Rs 3,10,000.">S1014</button>. Then it took off. Revenue more than quintupled the next year <button class="src" data-tip="Filing S1042, Accounts 2017-18. Revenue 96.4 lakh, profit 4.1 lakh.">S1042</button> and doubled again after that <button class="src" data-tip="Filing S1081, Accounts 2018-19. Revenue 214.7 lakh, profit 18.2 lakh.">S1081</button>, helped by Rs 45 lakh raised from selling 15,000 new shares in early 2019 <button class="src" data-tip="Filing S1077, Share allotment, 15 Feb 2019. 15,000 shares, Rs 45,00,000 raised.">S1077</button>.</p>
+  <p>Then 2019-20 went backwards. Revenue slipped to Rs 1.98 crore and the company lost Rs 22.6 lakh, its worst year on record <button class="src" data-tip="Filing S1129, Accounts 2019-20, filed 12 Jan 2021. Revenue 198.3 lakh, profit minus 22.6 lakh.">S1129</button>. What happened next is partly missing, because there are no accounts at all for 2020-21. When reporting resumes in 2021-22, revenue has doubled to about Rs 4.13 crore <button class="src" data-tip="Filing S1171, revised Accounts 2021-22. Revenue 412.9 lakh, profit 29.8 lakh. This replaced S1166.">S1171</button>, and it keeps climbing every year after that, past Rs 6 crore, then roughly Rs 8.9 crore, then Rs 11.25 crore.</p>
+
+  <div class="chart">
+    <h3>Revenue by year, in crore rupees</h3>
+    <p>Tap any bar for its source filing. The striped bar is the year with no accounts.</p>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <h2>The people changed at the hardest moment</h2>
+  <p>Tarangini started with two directors, Meera Joshi and Arvind Rao <button class="src" data-tip="Filing S1001, Incorporation, 11 July 2016.">S1001</button>, and just two shareholders for its first two years <button class="src" data-tip="Filings S1015 and S1043, Annual returns 2016-17 and 2017-18, 2 shareholders each.">S1015, S1043</button>. On a single day, 2 December 2020, Rao left and Farah Khan joined <button class="src" data-tip="Filings S1130 and S1131, both filed 2 Dec 2020. Arvind Rao left, Farah Khan joined.">S1130, S1131</button>. That is right after the loss making year and inside the missing accounts year, so the filings show a leadership change at the turning point but never explain it.</p>
+  <p>By 2022-23 there were five shareholders <button class="src" data-tip="Filing S1205, Annual return 2022-23, 5 shareholders.">S1205</button>. No filing in this set says who the three new owners are or when they arrived. The only share sale recorded is the one in 2019.</p>
+
+  <h2>A timeline in plain words</h2>
+  <div class="timeline">
+    <div class="event"><div class="when">July 2016</div><p>Company founded by Meera Joshi and Arvind Rao with Rs 1 lakh capital. <button class="src" data-tip="Filing S1001, Incorporation, 11 July 2016.">S1001</button></p></div>
+    <div class="event"><div class="when">2016 to 2019</div><p>Fast early growth, first profit in year two, Rs 45 lakh raised from new shares. <button class="src" data-tip="Filings S1042, S1077 and S1081.">S1042, S1077, S1081</button></p></div>
+    <div class="event warn"><div class="when">2019-20</div><p>Revenue falls, Rs 22.6 lakh loss. A Rs 1.2 crore bank loan appears in the records with dates that do not make sense, see below. <button class="src" data-tip="Filings S1129, S1102 and S1190.">S1129, S1102, S1190</button></p></div>
+    <div class="event warn"><div class="when">2020-21</div><p>No accounts filed in this set. Director change in December 2020. This year is a blank page. <button class="src" data-tip="No Accounts filing for 2020-21 exists among the 19 records. Director filings S1130 and S1131 are dated 2 Dec 2020.">missing year</button></p></div>
+    <div class="event"><div class="when">2021 to 2025</div><p>Growth resumes and accelerates, profit every year, Rs 11.25 crore revenue by 2024-25. <button class="src" data-tip="Filings S1171, S1204, S1239 and S1266.">S1171 to S1266</button></p></div>
+  </div>
+
+  <h2>Five things in the paperwork I would ask about</h2>
+  <p>A good story should not hide its weak spots. These are the problems I found while cleaning the data, and how I handled each one.</p>
+
+  <div class="flag red">
+    <h3>1. A loan repaid before it was taken</h3>
+    <p>A Rs 1.2 crore loan from Sample Bank was registered on 20 January 2020 <button class="src" data-tip="Filing S1102, Loan registered, 20 Jan 2020, Sample Bank, Rs 1,20,00,000.">S1102</button>, but the repayment of the same amount is dated 30 June 2019, almost seven months earlier <button class="src" data-tip="Filing S1190, Loan repaid, 30 June 2019, Sample Bank, Rs 1,20,00,000.">S1190</button>. One of these dates must be wrong. I show both as filed and do not guess which.</p>
+  </div>
+  <div class="flag red">
+    <h3>2. A whole year is missing</h3>
+    <p>There are accounts for every year from 2016-17 to 2024-25 except 2020-21. That gap sits between the worst loss and the recovery, exactly where a reader most wants answers. My chart leaves the gap visible instead of joining the dots.</p>
+  </div>
+  <div class="flag amber">
+    <h3>3. One year is almost certainly mislabelled</h3>
+    <p>2023-24 revenue is written as 8.91 lakh <button class="src" data-tip="Filing S1239, Accounts 2023-24. Revenue 8.91, profit 0.77, unit written as lakhs.">S1239</button>. Taken literally, revenue collapsed 99 percent and then jumped back. Read as 8.91 crore, it fits the trend perfectly between 6.38 crore and 11.25 crore. I plot it as crore and mark it clearly as my reading, not a fact from the filing.</p>
+  </div>
+  <div class="flag amber">
+    <h3>4. The same accounts appear twice, and another year was revised</h3>
+    <p>2018-19 accounts appear twice under the same filing ID, once with the date written 29/10/2019 and once as 2019-10-29 <button class="src" data-tip="Filing S1081 appears twice with identical figures and two date formats. Counted once here.">S1081 x2</button>. I counted it once. For 2021-22, a revised filing replaced the original, revenue nudged up from 402.9 to 412.9 lakh while profit fell from 31.5 to 29.8 lakh <button class="src" data-tip="Filing S1166 original, then S1171 marked Revised, 15 Dec 2022. I use the revised figures.">S1166, S1171</button>. I use the revised numbers.</p>
+  </div>
+  <div class="flag amber">
+    <h3>5. New owners with no paper trail</h3>
+    <p>Shareholders rise from two to five <button class="src" data-tip="Filing S1205, Annual return 2022-23, 5 shareholders, against 2 in S1015 and S1043.">S1205</button>, but no filing here records those shares changing hands. Growth funded by new owners is normal. Not being able to see it is the problem.</p>
+  </div>
+
+  <h2>The numbers, all in one place</h2>
+  <p class="small">Converted to lakh rupees so years can be compared. Units in the original filings jump between rupees, lakhs and crores, which is itself a trap for a careless reader.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Year</th><th>Revenue</th><th>Profit</th><th>Source</th></tr>
+    <tr><td>2016-17</td><td>18.4 lakh</td><td class="neg">-3.1 lakh</td><td>S1014</td></tr>
+    <tr><td>2017-18</td><td>96.4 lakh</td><td>4.1 lakh</td><td>S1042</td></tr>
+    <tr><td>2018-19</td><td>214.7 lakh</td><td>18.2 lakh</td><td>S1081</td></tr>
+    <tr><td>2019-20</td><td>198.3 lakh</td><td class="neg">-22.6 lakh</td><td>S1129</td></tr>
+    <tr><td>2020-21</td><td colspan="2">no accounts in this set</td><td>missing</td></tr>
+    <tr><td>2021-22</td><td>412.9 lakh</td><td>29.8 lakh</td><td>S1171 revised</td></tr>
+    <tr><td>2022-23</td><td>638 lakh</td><td>54 lakh</td><td>S1204</td></tr>
+    <tr><td>2023-24</td><td>891 lakh*</td><td>77 lakh*</td><td>S1239</td></tr>
+    <tr><td>2024-25</td><td>1,124.6 lakh</td><td>102.3 lakh</td><td>S1266</td></tr>
+  </table></div>
+  <p class="small">* Read as crores, as explained above. As filed, the unit says lakhs.</p>
+
+  <h2>So, is this a healthy company?</h2>
+  <p>On the numbers, yes, and increasingly so. Profit margin recovered from negative in 2019-20 to about 9 percent by 2024-25, and growth never reversed after the missing year. On the paperwork, be careful. A missing year, an impossible loan date, a mislabelled unit and unexplained new owners are exactly the kind of small cracks that deserve questions before anyone lends to, invests in, or buys from a company. The growth story is real in these filings. So are the holes.</p>
+
+  <details>
+    <summary>How I built this, and what I did not do</summary>
+    <p>I used only the 19 filing records provided for this project. The company and every figure are made up, as the data file itself says. I converted all money to lakh rupees, removed one exact duplicate, used revised figures where a revision exists, and flagged, rather than silently fixed, the mislabelled unit and the impossible loan dates. I did not look the company up anywhere else, and nothing on this page comes from outside the filings. Tap any green filing tag to see its source.</p>
+  </details>
+
+  <footer>
+    <p class="small">Built by Ansh Dubey for the FileSure AI Builder project. Source data: the filings JSON provided with the brief, included in the repository as filings.json. Every claim above traces to a filing ID shown on the page.</p>
+  </footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+  // Revenue in crore rupees, one entry per financial year.
+  // 2020-21 has no accounts, so it is null and drawn as a gap.
+  // 2023-24 is plotted as 8.91 crore; the filing unit says lakhs, see the flag above.
+  var years = [
+    {y:"2016-17", v:0.184, id:"S1014", note:"Rs 18.4 lakh revenue, Rs 3.1 lakh loss"},
+    {y:"2017-18", v:0.964, id:"S1042", note:"Rs 96.4 lakh revenue, Rs 4.1 lakh profit"},
+    {y:"2018-19", v:2.147, id:"S1081", note:"Rs 2.15 crore revenue, Rs 18.2 lakh profit"},
+    {y:"2019-20", v:1.983, id:"S1129", note:"Rs 1.98 crore revenue, Rs 22.6 lakh loss", loss:true},
+    {y:"2020-21", v:null, id:"missing", note:"No accounts for this year in the filings"},
+    {y:"2021-22", v:4.129, id:"S1171", note:"Rs 4.13 crore revenue, revised filing"},
+    {y:"2022-23", v:6.38, id:"S1204", note:"Rs 6.38 crore revenue, Rs 54 lakh profit"},
+    {y:"2023-24", v:8.91, id:"S1239", note:"Rs 8.91 crore as read here, unit mislabelled in filing"},
+    {y:"2024-25", v:11.246, id:"S1266", note:"Rs 11.25 crore revenue, Rs 1.02 crore profit"}
+  ];
+  var max = 11.246, box = document.getElementById("bars"), tip = document.getElementById("tip");
+  function showTip(text){
+    tip.textContent = text;
+    tip.classList.add("show");
+    clearTimeout(showTip.t);
+    showTip.t = setTimeout(function(){ tip.classList.remove("show"); }, 4200);
+  }
+  years.forEach(function(d){
+    var col = document.createElement("div");
+    col.className = "bar" + (d.v === null ? " gap" : "") + (d.loss ? " loss" : "");
+    var label = d.v === null ? "no data" : d.v.toFixed(d.v < 1 ? 2 : 1);
+    var h = d.v === null ? 34 : Math.max(4, Math.round(d.v / max * 140));
+    col.innerHTML = "<strong>" + label + "</strong><i style='height:" + h + "px'></i><em>" + d.y + "</em>";
+    col.style.cursor = "pointer";
+    col.onclick = function(){ showTip(d.y + ", filing " + d.id + ": " + d.note); };
+    box.appendChild(col);
+  });
+  document.querySelectorAll(".src").forEach(function(b){
+    b.onclick = function(){ showTip(b.getAttribute("data-tip")); };
+  });
+
+  // ---- Filings analyser ----
+  // Plain rules, no AI model: clean, convert, compare, flag.
+  // Every finding names the filing IDs it came from.
+  function toLakh(value, unit){
+    if(unit === "crores") return value * 100;
+    if(unit === "lakhs") return value;
+    return value / 100000; // rupees
+  }
+  function parseDate(s){
+    if(!s) return null;
+    var m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if(m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    var d = new Date(s);
+    return isNaN(d) ? null : d;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmtLakh(v){
+    if(Math.abs(v) >= 100) return "Rs " + (v / 100).toFixed(2) + " crore";
+    return "Rs " + v.toFixed(1) + " lakh";
+  }
+  function analyse(data){
+    var filings = data.filings || [];
+    var findings = [], seen = {}, dupes = 0, clean = [];
+    filings.forEach(function(f){
+      var key = f.id + "|" + f.form + "|" + (f.financial_year || "") + "|" + (f.revenue || "");
+      if(seen[key]){ dupes++; return; }
+      seen[key] = true; clean.push(f);
+    });
+    if(dupes) findings.push(["Duplicate removed", dupes + " filing(s) appeared twice with identical figures and were counted once."]);
+
+    var accounts = clean.filter(function(f){ return f.form === "Accounts"; });
+    var byYear = {};
+    accounts.forEach(function(f){
+      var row = {year:f.financial_year, id:f.id, rev:toLakh(f.revenue, f.unit),
+        profit:toLakh(f.profit, f.unit), unit:f.unit, rawRev:f.revenue,
+        revised:/revised/i.test(f.note || "")};
+      if(byYear[f.financial_year]){
+        var old = byYear[f.financial_year];
+        findings.push(["Revised accounts", f.financial_year + " was filed twice (" + old.id + ", then " + f.id + "). Revenue " + fmtLakh(old.rev) + " became " + fmtLakh(row.rev) + ", profit " + fmtLakh(old.profit) + " became " + fmtLakh(row.profit) + ". The revised filing is used."]);
+        if(row.revised) byYear[f.financial_year] = row;
+      } else byYear[f.financial_year] = row;
+    });
+    var rows = Object.keys(byYear).sort().map(function(y){ return byYear[y]; });
+
+    // Missing years between first and last reported year
+    if(rows.length){
+      var first = +rows[0].year.slice(0,4), last = +rows[rows.length-1].year.slice(0,4);
+      for(var y = first; y <= last; y++){
+        var label = y + "-" + String((y + 1) % 100).padStart(2, "0");
+        if(!byYear[label]) findings.push(["Missing year", "No accounts for " + label + ". The chart leaves a gap instead of guessing."]);
+      }
+    }
+    // Unit that breaks the trend: value 100x smaller than both neighbours
+    rows.forEach(function(r, i){
+      var prev = rows[i-1], next = rows[i+1];
+      if(prev && next && r.rev * 20 < prev.rev && r.rev * 20 < next.rev){
+        findings.push(["Likely mislabelled unit", r.year + " revenue is filed as " + r.rawRev + " " + r.unit + " (" + r.id + "), which would be a collapse between " + fmtLakh(prev.rev) + " and " + fmtLakh(next.rev) + ". Read as crores it is " + fmtLakh(r.rawRev * 100) + " and fits the trend. Flagged, not silently fixed."]);
+        r.rev = r.rawRev * 100; r.profit = r.profit * 100; r.corrected = true;
+      }
+    });
+    // Loans: repayment before registration
+    var loans = clean.filter(function(f){ return /loan/i.test(f.form); });
+    var reg = loans.filter(function(f){ return /registered/i.test(f.form); });
+    var repaid = loans.filter(function(f){ return /repaid/i.test(f.form); });
+    reg.forEach(function(a){ repaid.forEach(function(b){
+      if(a.amount_inr === b.amount_inr && parseDate(b.filed) < parseDate(a.filed)){
+        findings.push(["Impossible loan dates", "A " + fmtLakh(a.amount_inr / 100000) + " loan from " + a.lender + " was registered " + a.filed + " (" + a.id + ") but repaid " + b.filed + " (" + b.id + "), before it existed. One date must be wrong."]);
+      }
+    });});
+    // Shareholders changing with no allotment to explain it
+    var returns = clean.filter(function(f){ return f.form === "Annual return"; })
+      .sort(function(a,b){ return (a.financial_year || "") < (b.financial_year || "") ? -1 : 1; });
+    if(returns.length > 1){
+      var a0 = returns[0], a1 = returns[returns.length - 1];
+      if(a0.shareholders !== a1.shareholders){
+        findings.push(["Owners changed", "Shareholders went from " + a0.shareholders + " (" + a0.id + ", " + a0.financial_year + ") to " + a1.shareholders + " (" + a1.id + ", " + a1.financial_year + "). Check the allotment filings for who joined and when."]);
+      }
+    }
+    // Director changes
+    clean.filter(function(f){ return /director/i.test(f.form); }).forEach(function(f){
+      findings.push(["Director change", f.name + " " + (/left/i.test(f.form) ? "left" : "joined") + " on " + f.filed + " (" + f.id + ")."]);
+    });
+    // Loss years
+    rows.filter(function(r){ return r.profit < 0; }).forEach(function(r){
+      findings.push(["Loss year", r.year + " lost " + fmtLakh(Math.abs(r.profit)) + " on " + fmtLakh(r.rev) + " revenue (" + r.id + ")."]);
+    });
+
+    // Full year range including gaps, for the chart and table
+    var fullRows = [];
+    if(rows.length){
+      var y0 = +rows[0].year.slice(0,4), y1 = +rows[rows.length-1].year.slice(0,4);
+      for(var yy = y0; yy <= y1; yy++){
+        var lab = yy + "-" + String((yy + 1) % 100).padStart(2, "0");
+        fullRows.push(byYear[lab] || {year:lab, missing:true});
+      }
+    }
+    var firstRow = rows[0], lastRow = rows[rows.length - 1];
+    var growth = firstRow && lastRow ? (lastRow.rev / firstRow.rev) : 0;
+    return {company:data.company || "This company", total:filings.length,
+      clean:clean.length, rows:rows, fullRows:fullRows, findings:findings, growth:growth,
+      first:firstRow, last:lastRow};
+  }
+  function renderResult(r){
+    var box = document.getElementById("result");
+    box.style.display = "block";
+    document.getElementById("resultTitle").textContent = "What the analyser found in " + r.company;
+    document.getElementById("resultSummary").textContent =
+      "Revenue grew from " + fmtLakh(r.first.rev) + " in " + r.first.year +
+      " to " + fmtLakh(r.last.rev) + " in " + r.last.year + ", about " +
+      Math.round(r.growth) + " times over, across " + r.rows.length +
+      " reported years. Profit in the latest year was " + fmtLakh(r.last.profit) + ".";
+    document.getElementById("findings").innerHTML = r.findings.length ? r.findings.map(function(f){
+      return "<div class='finding'><b>" + esc(f[0]) + "</b><br>" + esc(f[1]) + "</div>";
+    }).join("") : "<div class='finding'><b>No paperwork problems found</b><br>These filings are clean on every check the analyser runs.</div>";
+    // Chart and table rebuilt from the dropped file, same as the findings
+    var maxRev = Math.max.apply(null, r.rows.map(function(x){ return x.rev; }));
+    var barsBox = document.getElementById("resultBars");
+    barsBox.innerHTML = "";
+    r.fullRows.forEach(function(d){
+      var col = document.createElement("div");
+      col.className = "bar" + (d.missing ? " gap" : "") + (!d.missing && d.profit < 0 ? " loss" : "");
+      var crore = d.missing ? null : d.rev / 100;
+      var label = d.missing ? "no data" : crore.toFixed(crore < 1 ? 2 : 1);
+      var h = d.missing ? 34 : Math.max(4, Math.round(d.rev / maxRev * 140));
+      col.innerHTML = "<strong>" + label + "</strong><i style='height:" + h + "px'></i><em>" + d.year + "</em>";
+      col.style.cursor = "pointer";
+      col.onclick = function(){
+        showTip(d.missing ? d.year + ": no accounts in this file"
+          : d.year + ", filing " + d.id + ": " + fmtLakh(d.rev) + " revenue, " + fmtLakh(d.profit) + " profit" + (d.corrected ? ", unit corrected, see findings" : ""));
+      };
+      barsBox.appendChild(col);
+    });
+    document.getElementById("resultTable").innerHTML =
+      "<div class='tablewrap'><table><tr><th>Year</th><th>Revenue</th><th>Profit</th><th>Source</th></tr>" +
+      r.fullRows.map(function(d){
+        if(d.missing) return "<tr><td>" + esc(d.year) + "</td><td colspan='2'>no accounts in this file</td><td>missing</td></tr>";
+        return "<tr><td>" + esc(d.year) + "</td><td>" + d.rev.toFixed(1) + " lakh" + (d.corrected ? "*" : "") +
+          "</td><td" + (d.profit < 0 ? " class='neg'" : "") + ">" + d.profit.toFixed(1) + " lakh" +
+          "</td><td>" + esc(d.id) + (d.revised ? " revised" : "") + "</td></tr>";
+      }).join("") + "</table></div>";
+    document.getElementById("resultMeta").textContent =
+      r.total + " filing records read, " + r.clean + " after removing duplicates, " +
+      r.findings.length + " findings. Generated in your browser from the file you gave it. The written story below is the same data, explained for a human reader.";
+    box.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function handleFile(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{ renderResult(analyse(JSON.parse(reader.result))); }
+      catch(e){ showTip("That file could not be read as filings JSON. Try the filings.json from the brief."); }
+    };
+    reader.readAsText(file);
+  }
+  var drop = document.getElementById("drop"), fileInput = document.getElementById("file");
+  document.getElementById("pick").onclick = function(){ fileInput.click(); };
+  fileInput.onchange = function(){ if(fileInput.files[0]) handleFile(fileInput.files[0]); };
+  ["dragover","dragenter"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    var f = e.dataTransfer.files[0];
+    if(f) handleFile(f);
+  });
+  document.getElementById("sample").onclick = function(){
+    fetch("filings.json").then(function(r){ return r.json(); })
+      .then(function(d){ renderResult(analyse(d)); })
+      .catch(function(){ showTip("Sample data loads once this page is hosted with filings.json beside it. Drop the file instead."); });
+  };
+</script>
+</body>
+</html>
